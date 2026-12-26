@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compresores de Tornillo y de Paletas — Diagramas p–V y Simulación 3D</title>
+  <meta name="description" content="Análisis termodinámico completo de los diagramas p-V en diseño y sobrecompresión (p_d < p_i) para compresores de tornillo helicoidal y de paletas deslizantes, con simulación interactiva 3D en tiempo real." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">p–V</span>
+        <span>Compresores Volumétricos Rotativos</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Secciones del documento">
+        <a href="#fundamento">1. Fundamento</a>
+        <a href="#diagramas">2. Diagramas p–V</a>
+        <a href="#tornillo">3. Tornillo</a>
+        <a href="#paletas">4. Paletas</a>
+        <a href="#comparativa">5. Comparativa</a>
+        <a href="#simulador-3d">6. Simulador 3D</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-outline" onclick="toggleTheme()" title="Cambiar tema claro/oscuro">☀ Modo Claro</button>
+        <button class="btn-outline" onclick="window.print()" title="Imprimir o guardar como PDF">Imprimir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+
+    <!-- Hero Summary -->
+    <section class="hero">
+      <div class="hero-kicker">Termodinámica Técnica · Máquinas Volumétricas Rotativas</div>
+      <h1>Diagramas p–V y Simulación 3D: Compresor de Tornillo y Compresor de Paletas</h1>
+      <p>
+        Estudio unificado de los procesos termodinámicos de admisión, compresión interna y descarga en compresores rotativos
+        de relación de volumen interna fija (<span class="math-inline">v<sub>i</sub></span>), análisis detallado del fenómeno de
+        <strong>sobrecompresión</strong> cuando la presión de descarga es menor que la de diseño (<span class="math-inline">p<sub>d</sub> &lt; p<sub>i</sub></span>)
+        y laboratorio interactivo 3D sincronizado en tiempo real.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#simulador-3d" class="btn-primary">Ir al Simulador 3D Interactivo ↓</a>
+        <a href="#diagramas" class="btn-outline">Ver Diagramas p–V Interactivos</a>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Common Principle -->
+    <section id="fundamento" class="doc-section">
+      <div class="sec-head">
+        <h2>1. Fundamento común: relación de volumen interna fija (v<sub>i</sub>)</h2>
+        <span class="sec-tag">Sin válvulas automáticas · Lumbreras fijas</span>
+      </div>
+      <div class="card">
+        <p style="margin-top:0;">
+          A diferencia de los compresores alternativos de pistón (que emplean válvulas automáticas accionadas por diferencia de presión),
+          tanto el <strong>compresor de tornillo</strong> como el <strong>compresor de paletas deslizantes</strong> carecen de válvulas automáticas
+          de admisión y descarga. En su lugar disponen de <strong>lumbreras</strong> —aberturas geométricas fijas talladas en la carcasa— que determinan
+          el volumen máximo de la cámara al cerrarse la admisión (<span class="math-inline">V<sub>1</sub></span>) y el volumen en el instante exacto en que se descubre
+          la lumbrera de descarga (<span class="math-inline">V<sub>2</sub></span>).
+        </p>
+
+        <div class="formula-bar">
+          <div class="formula-box">
+            <span class="formula-label">Relación de volumen interna fija</span>
+            <div class="math-display">
+              <span>v<sub>i</sub> =</span>
+              <span class="frac"><span class="num">V<sub>1</sub></span><span class="den">V<sub>2</sub></span></span>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <span class="formula-label">Presión interna de diseño (compresión politrópica p·V<sup>n</sup> = cte)</span>
+            <div class="math-display">
+              <span>p<sub>i</sub> = p<sub>1</sub> ·</span>
+              <span style="display:inline-flex;align-items:center;"><span style="font-size:1.55em;font-weight:300;">(</span><span class="frac"><span class="num">V<sub>1</sub></span><span class="den">V<sub>2</sub></span></span><span style="font-size:1.55em;font-weight:300;">)</span><sup style="align-self:flex-start;margin-top:0.15em;font-size:0.75em;">n</sup></span>
+              <span>= p<sub>1</sub> · v<sub>i</sub><sup>n</sup></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="regime-card">
+            <h3><span class="dot" style="background:var(--chart-1)"></span><span>Diseño óptimo (p<sub>d</sub> = p<sub>i</sub>)</span></h3>
+            <p>La compresión interna iguala exactamente la presión de la línea justo al abrirse la lumbrera en V<sub>2</sub>. Descarga suave sin pérdidas por desajuste.</p>
+          </div>
+          <div class="regime-card">
+            <h3><span class="dot" style="background:var(--error)"></span><span>Sobrecompresión (p<sub>d</sub> &lt; p<sub>i</sub>)</span></h3>
+            <p>El gas se comprime internamente por encima de p<sub>d</sub> hasta alcanzar p<sub>i</sub> y cae bruscamente al abrirse la lumbrera (2→2*), desperdiciando trabajo.</p>
+          </div>
+          <div class="regime-card">
+            <h3><span class="dot" style="background:var(--warning)"></span><span>Subcompresión (p<sub>d</sub> &gt; p<sub>i</sub>)</span></h3>
+            <p>Al abrirse la lumbrera entra gas a contracorriente desde la línea de descarga (salto brusco hacia arriba), produciendo pérdidas por reflujo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive SVG p-V Diagrams -->
+    <section id="diagramas" class="doc-section">
+      <div class="sec-head">
+        <h2>2. Diagramas p–V Interactivos: Tornillo y Paletas</h2>
+        <span class="sec-tag">Diseño (p<sub>d</sub> = p<sub>i</sub>) vs. Sobrecompresión (p<sub>d</sub> &lt; p<sub>i</sub>)</span>
+      </div>
+      <div class="card">
+        <div class="diag-toolbar">
+          <div class="seg-group" role="tablist" aria-label="Régimen del diagrama p-V">
+            <button id="diag-btn-both" class="seg-btn" data-active="true" onclick="setDiagMode('both')">Comparar ambos</button>
+            <button id="diag-btn-design" class="seg-btn" data-active="false" onclick="setDiagMode('design')">Diseño (p<sub>d</sub> = p<sub>i</sub>)</button>
+            <button id="diag-btn-over" class="seg-btn" data-active="false" onclick="setDiagMode('over')">Sobrecompresión (p<sub>d</sub> &lt; p<sub>i</sub>)</button>
+          </div>
+
+          <label class="diag-slider-wrap">
+            <span>Nivel de p<sub>d</sub> respecto a p<sub>i</sub>:</span>
+            <input id="diag-pd-slider" type="range" min="20" max="88" value="48" style="width:130px;" oninput="setDiagPdFrac(Number(this.value))" />
+            <span id="diag-pd-val" class="mono" style="color:var(--foreground);font-weight:700;min-width:34px;">48%</span>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="diag-header">
+              <span class="diag-title">Compresor de Tornillo (Helicoidal)</span>
+              <span class="diag-meta">V<sub>m</sub> ≈ 0 · v<sub>i</sub> = V<sub>1</sub>/V<sub>2</sub></span>
+            </div>
+            <svg id="svg-screw" viewBox="0 0 400 290" class="diag-svg" aria-label="Diagrama p-V del compresor de tornillo"></svg>
+          </div>
+
+          <div>
+            <div class="diag-header">
+              <span class="diag-title">Compresor de Paletas Deslizantes</span>
+              <span class="diag-meta">V<sub>m</sub> &gt; 0 (pequeño) · v<sub>i</sub> = V<sub>1</sub>/V<sub>2</sub></span>
+            </div>
+            <svg id="svg-vane" viewBox="0 0 400 290" class="diag-svg" aria-label="Diagrama p-V del compresor de paletas"></svg>
+          </div>
+        </div>
+
+        <div id="diag-caption" class="diag-caption"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Screw Compressor Detailed Analysis -->
+    <section id="tornillo" class="doc-section">
+      <div class="sec-head">
+        <h2>3. Compresor de Tornillo (Helicoidal)</h2>
+        <span class="sec-tag">Rotores macho/hembra (4+6) · Flujo axial continuo · V<sub>m</sub> ≈ 0</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>A) Procesos en condiciones de diseño (p<sub>d</sub> = p<sub>i</sub>)</h3>
+          <ol class="process-list">
+            <li>
+              <span class="step-code">0 → 1</span><strong>Admisión isobárica a p<sub>1</sub>:</strong>
+              al desengranar los lóbulos macho y hembra frente a la lumbrera de admisión, la cámara interlobular aumenta su volumen desde prácticamente cero
+              (<span class="math-inline">V<sub>m</sub> ≈ 0</span>, sin volumen muerto perjudicial) hasta <span class="math-inline">V<sub>1</sub></span>, aspirando gas a presión constante <span class="math-inline">p<sub>1</sub></span>.
+            </li>
+            <li>
+              <span class="step-code">1 → 2</span><strong>Compresión interna politrópica (p·V<sup>n</sup> = cte):</strong>
+              una vez superado el borde de la lumbrera de admisión, el gas queda encerrado entre ambos rotores y la carcasa en «8». Con el giro, la línea de engrane avanza axialmente hacia el extremo de descarga, reduciendo el volumen desde <span class="math-inline">V<sub>1</sub></span> hasta <span class="math-inline">V<sub>2</sub></span> y elevando la presión hasta <span class="math-inline">p<sub>2</sub> = p<sub>i</sub></span>.
+            </li>
+            <li>
+              <span class="step-code">2 → 3</span><strong>Descarga isobárica a p<sub>d</sub> = p<sub>i</sub>:</strong>
+              al llegar a <span class="math-inline">V<sub>2</sub></span>, el frente de la cámara descubre la lumbrera de descarga. Al coincidir <span class="math-inline">p<sub>i</sub> = p<sub>d</sub></span>, el gas se expulsa suavemente a presión constante mientras el volumen se reduce desde <span class="math-inline">V<sub>2</sub></span> hasta <span class="math-inline">V<sub>3</sub> ≈ 0</span>.
+            </li>
+            <li>
+              <span class="step-code">3 → 0</span><strong>Cierre del ciclo:</strong>
+              al ser despreciable el volumen muerto, el diagrama cierra verticalmente sobre <span class="math-inline">V ≈ 0</span>. El área encerrada equivale al trabajo indicado de compresión.
+            </li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>B) Presión de descarga menor que la de diseño (p<sub>d</sub> &lt; p<sub>i</sub>) — Sobrecompresión</h3>
+          <ol class="process-list">
+            <li>
+              <span class="step-code">1 → 2</span><strong>Compresión excesiva hasta p<sub>i</sub>:</strong>
+              como no existen válvulas automáticas de descarga, la cámara cerrada no detecta que la presión de la red es solo <span class="math-inline">p<sub>d</sub> &lt; p<sub>i</sub></span>. La compresión continúa sobrepasando <span class="math-inline">p<sub>d</sub></span> hasta alcanzar <span class="math-inline">p<sub>2</sub> = p<sub>i</sub></span> en el volumen geométrico fijo <span class="math-inline">V<sub>2</sub></span>.
+            </li>
+            <li>
+              <span class="step-code">2 → 2*</span><strong>Expansión brusca isocórica:</strong>
+              en el instante en que la hélice descubre la lumbrera de descarga en <span class="math-inline">V<sub>2</sub></span>, el gas sobrecomprimido a <span class="math-inline">p<sub>i</sub></span> se expande súbitamente e irreversiblemente hacia la línea de descarga, cayendo en vertical desde <span class="math-inline">(V<sub>2</sub>, p<sub>i</sub>)</span> hasta <span class="math-inline">(V<sub>2</sub>, p<sub>d</sub>)</span>.
+            </li>
+            <li>
+              <span class="step-code">2* → 3'</span><strong>Expulsión a presión reducida p<sub>d</sub>:</strong>
+              el volumen restante (<span class="math-inline">V<sub>2</sub> → 0</span>) se evacua a la presión de línea <span class="math-inline">p<sub>d</sub></span>.
+            </li>
+          </ol>
+          <div class="callout-warn">
+            <strong>Efecto energético:</strong> el <strong>pico triangular rayado</strong> por encima de <span class="math-inline">p<sub>d</sub></span> representa
+            <strong>trabajo mecánico desperdiciado</strong> (energía gastada en comprimir de <span class="math-inline">p<sub>d</sub></span> a <span class="math-inline">p<sub>i</sub></span> y disipada en turbulencia, pulsaciones y ruido).
+            En equipos industriales grandes se mitiga con una <strong>válvula deslizante (<em>slide valve</em>)</strong> que desplaza el borde de la lumbrera para variar <span class="math-inline">v<sub>i</sub></span>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Sliding-Vane Compressor Detailed Analysis -->
+    <section id="paletas" class="doc-section">
+      <div class="sec-head">
+        <h2>4. Compresor de Paletas Deslizantes</h2>
+        <span class="sec-tag">Rotor excéntrico · 8 paletas radiales · Pequeño volumen residual V<sub>m</sub></span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>A) Procesos en condiciones de diseño (p<sub>d</sub> = p<sub>i</sub>)</h3>
+          <ol class="process-list">
+            <li>
+              <span class="step-code">4 → 1</span><strong>Admisión isobárica a p<sub>1</sub>:</strong>
+              al girar el rotor excéntrico alejándose del punto de tangencia superior, las paletas emergen de sus ranuras radiales (empujadas por fuerza centrífuga y resortes/aceite) frente a la lumbrera de admisión. El volumen de la celda en media luna crece hasta el máximo <span class="math-inline">V<sub>1</sub></span> cuando la paleta trasera cierra el borde final de admisión.
+            </li>
+            <li>
+              <span class="step-code">1 → 2</span><strong>Compresión interna politrópica (p·V<sup>n</sup> = cte):</strong>
+              la celda queda aislada entre dos paletas consecutivas. Al desplazarse hacia la zona convergente del estator, las paletas se retraen progresivamente y el volumen disminuye de <span class="math-inline">V<sub>1</sub></span> a <span class="math-inline">V<sub>2</sub></span>, aumentando la presión hasta <span class="math-inline">p<sub>2</sub> = p<sub>i</sub></span>.
+            </li>
+            <li>
+              <span class="step-code">2 → 3</span><strong>Descarga isobárica a p<sub>d</sub> = p<sub>i</sub>:</strong>
+              cuando la paleta delantera alcanza el borde angular fijo de la lumbrera de descarga (en <span class="math-inline">V<sub>2</sub></span>), el gas se evacua a <span class="math-inline">p<sub>d</sub></span> mientras la celda se reduce hasta un <strong>pequeño volumen residual <span class="math-inline">V<sub>3</sub> = V<sub>m</sub></span></strong> (típicamente 1–3% de <span class="math-inline">V<sub>1</sub></span>).
+            </li>
+            <li>
+              <span class="step-code">3 → 4</span><strong>Re-expansión del volumen residual (V<sub>m</sub>):</strong>
+              el pequeño gas atrapado en <span class="math-inline">V<sub>m</sub></span> al atravesar el arco de sellado entre descarga y admisión se re-expande desde <span class="math-inline">p<sub>d</sub></span> hasta igualar <span class="math-inline">p<sub>1</sub></span> en <span class="math-inline">V<sub>4</sub></span>. <span class="muted">(En modelos ideales simplificados suele despreciarse V<sub>m</sub> ≈ 0.)</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>B) Presión de descarga menor que la de diseño (p<sub>d</sub> &lt; p<sub>i</sub>) — Sobrecompresión</h3>
+          <ol class="process-list">
+            <li>
+              <span class="step-code">1 → 2</span><strong>Compresión interna hasta p<sub>i</sub> &gt; p<sub>d</sub>:</strong>
+              la posición angular del borde de entrada de la lumbrera de descarga en el estator es geométricamente fija, por lo que la celda continúa comprimiendo por encima de <span class="math-inline">p<sub>d</sub></span> hasta alcanzar <span class="math-inline">(V<sub>2</sub>, p<sub>i</sub>)</span>.
+            </li>
+            <li>
+              <span class="step-code">2 → 2*</span><strong>Caída brusca de presión a volumen constante:</strong>
+              al destapar la paleta delantera la lumbrera de descarga en <span class="math-inline">V<sub>2</sub></span>, el gas se descomprime bruscamente e irreversiblemente desde <span class="math-inline">p<sub>i</sub></span> hasta <span class="math-inline">p<sub>d</sub></span>.
+            </li>
+            <li>
+              <span class="step-code">2* → 3' → 4</span><strong>Descarga a p<sub>d</sub> y menor re-expansión residual:</strong>
+              el gas se expulsa a <span class="math-inline">p<sub>d</sub></span> hasta <span class="math-inline">V<sub>m</sub></span> y la pequeña re-expansión posterior (<span class="math-inline">3' → 4</span>) resulta ligeramente menor que en diseño al partir de una presión inferior.
+            </li>
+          </ol>
+          <div class="callout-warn">
+            <strong>Impacto mecánico y energético:</strong> además de la <strong>pérdida triangular de trabajo</strong> y la caída del rendimiento adiabático,
+            trabajar con fuerte sobrecompresión eleva la carga radial sobre las paletas y acelera el desgaste por rozamiento contra la pared del estator en el arco previo a la descarga.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Comparison Table & Work Equations -->
+    <section id="comparativa" class="doc-section">
+      <div class="sec-head">
+        <h2>5. Comparativa Técnica y Ecuaciones de Trabajo</h2>
+        <span class="sec-tag">Resumen estructural y rendimiento por desajuste</span>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Compresor de Tornillo</th>
+                <th>Compresor de Paletas Deslizantes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Elemento compresor</strong></td>
+                <td>Dos rotores helicoidales conjugados engranados (habitualmente 4 lóbulos macho y 6 canales hembra).</td>
+                <td>Rotor cilíndrico excéntrico dentro de un estator con paletas radiales deslizantes (6–12 paletas).</td>
+              </tr>
+              <tr>
+                <td><strong>Volumen muerto (V<sub>m</sub>)</strong></td>
+                <td>Prácticamente nulo (<span class="math-inline">V<sub>m</sub> ≈ 0</span>); sin curva apreciable de re-expansión.</td>
+                <td>Pequeño pero finito (<span class="math-inline">1–3%</span> de <span class="math-inline">V<sub>1</sub></span>) debido a la zona de sellado; ligera re-expansión <span class="math-inline">3 → 4</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Relación de volumen interna (v<sub>i</sub>)</strong></td>
+                <td>Fija por la geometría de la lumbrera de descarga (variable con <em>slide valve</em> en equipos grandes).</td>
+                <td>Fija por la posición angular de la lumbrera de descarga mecanizada en el estator.</td>
+              </tr>
+              <tr>
+                <td><strong>Comportamiento si p<sub>d</sub> &lt; p<sub>i</sub></strong></td>
+                <td>Sobrecompresión hasta <span class="math-inline">p<sub>i</sub></span>, caída brusca <span class="math-inline">2 → 2*</span>, pico triangular de trabajo perdido y pulsaciones.</td>
+                <td>Sobrecompresión hasta <span class="math-inline">p<sub>i</sub></span>, caída brusca <span class="math-inline">2 → 2*</span>, trabajo perdido y mayor carga/rozamiento en paletas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-bar" style="margin-top:1.15rem;margin-bottom:0;">
+          <div class="formula-box">
+            <span class="formula-label">Trabajo indicado real con relación v<sub>i</sub> fija (V<sub>m</sub> ≈ 0)</span>
+            <div class="math-display">
+              <span>W<sub>real</sub> =</span>
+              <span class="frac"><span class="num">p<sub>i</sub>·V<sub>2</sub> − p<sub>1</sub>·V<sub>1</sub></span><span class="den">n − 1</span></span>
+              <span>+ p<sub>d</sub>·V<sub>2</sub> − p<sub>1</sub>·V<sub>1</sub></span>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <span class="formula-label">Trabajo perdido y eficiencia de adaptación</span>
+            <div class="math-display">
+              <span>W<sub>pérdida</sub> = W<sub>real</sub> − W<sub>ideal</sub>(p<sub>d</sub>) ≥ 0 &nbsp;·&nbsp; η<sub>adapt</sub> =</span>
+              <span class="frac"><span class="num">W<sub>ideal</sub>(p<sub>d</sub>)</span><span class="den">W<sub>real</sub></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Full Interactive 3D WebGL Simulator -->
+    <section id="simulador-3d" class="doc-section">
+      <div class="sec-head">
+        <h2>6. Simulación 3D Interactiva en Tiempo Real</h2>
+        <span class="sec-tag">WebGL · Arrastre para rotar · Rueda o +/− para zoom · Sincronizado con p–V</span>
+      </div>
+
+      <div class="sim-header">
+        <div class="seg-group" role="tablist" aria-label="Selector de compresor 3D">
+          <button id="tab-screw" class="tab-btn" data-active="true" onclick="setCompressorMode('screw')">
+            Compresor de Tornillo (4+6)
+          </button>
+          <button id="tab-vane" class="tab-btn" data-active="false" onclick="setCompressorMode('vane')">
+            Compresor de Paletas (8)
+          </button>
+          <button id="tab-dual" class="tab-btn" data-active="false" onclick="setCompressorMode('dual')">
+            Comparativa Dual 3D
+          </button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Left: 3D Viewport + Playback & Inspection Controls -->
+        <div style="min-width:0;">
+          <div id="viewport-wrap" class="viewport-wrap">
+            <canvas id="gl-canvas"></canvas>
+            <div id="labels-layer" class="labels-layer"></div>
+
+            <!-- Top HUD -->
+            <div class="hud-top">
+              <div id="phase-hud" class="hud-pill">
+                <span id="phase-dot" class="dot" style="background:#06b6d4"></span>
+                <span id="phase-text">Fase: 0→1 Admisión</span>
+                <span id="phase-angle" class="mono" style="color:var(--muted-foreground)">θ = 0°</span>
+              </div>
+
+              <div class="cam-group">
+                <button onclick="setCameraPreset('iso')" class="cam-btn">Iso</button>
+                <button onclick="setCameraPreset('front')" class="cam-btn">Frontal</button>
+                <button onclick="setCameraPreset('side')" class="cam-btn">Lateral</button>
+                <button onclick="setCameraPreset('top')" class="cam-btn">Superior</button>
+                <button onclick="zoomCamera(0.86)" class="cam-btn" title="Acercar">+</button>
+                <button onclick="zoomCamera(1.16)" class="cam-btn" title="Alejar">−</button>
+              </div>
+            </div>
+
+            <!-- Dual-mode divider & badges -->
+            <div id="dual-divider" class="dual-divider hidden"></div>
+            <div id="dual-badges" class="dual-badges hidden">
+              <div><span>Tornillo Helicoidal (4+6)</span></div>
+              <div><span>Paletas Deslizantes (8)</span></div>
+            </div>
+
+            <!-- Bottom HUD -->
+            <div class="hud-bottom">
+              <div class="hud-pill">
+                <span class="mono" style="color:var(--muted-foreground)">p₁=1 bar</span>
+                <div class="colorbar-grad"></div>
+                <span id="legend-pmax" class="mono">pᵢ=4.8 bar</span>
+              </div>
+              <div id="overcomp-alert" class="overcomp-alert hidden">
+                ⚠ Sobrecompresión activa: p<sub>d</sub> &lt; p<sub>i</sub> (expansión brusca en descarga)
+              </div>
+            </div>
+          </div>
+
+          <!-- Playback & Inspection Bar -->
+          <div class="sim-controls-card">
+            <div class="ctrl-row">
+              <div class="ctrl-group">
+                <button id="btn-play" onclick="togglePlay()" class="btn-primary" style="min-width:96px;justify-content:center;">
+                  ❚❚ Pausar
+                </button>
+                <button onclick="stepAngle(15)" class="btn-outline" title="Avanzar 15 grados">+15°</button>
+                <span style="font-size:12px;color:var(--muted-foreground);margin-left:4px;">Vel:</span>
+                <button onclick="setSpeed(0.25)" data-spd="0.25" class="spd-btn">0.25×</button>
+                <button onclick="setSpeed(0.6)" data-spd="0.6" class="spd-btn active">0.6×</button>
+                <button onclick="setSpeed(1.2)" data-spd="1.2" class="spd-btn">1.2×</button>
+                <button onclick="setSpeed(2.2)" data-spd="2.2" class="spd-btn">2.2×</button>
+              </div>
+
+              <div class="chk-row">
+                <label><input id="chk-gas" type="checkbox" checked onchange="state.showGas=this.checked" /><span>Cámaras gas</span></label>
+                <label><input id="chk-particles" type="checkbox" checked onchange="state.showParticles=this.checked" /><span>Partículas</span></label>
+                <label><input id="chk-tracked" type="checkbox" checked onchange="state.showTracked=this.checked" /><span>Cámara rastreada</span></label>
+                <label><input id="chk-labels" type="checkbox" checked onchange="state.showLabels=this.checked; updateLabelsVisibility()" /><span>Etiquetas 3D</span></label>
+              </div>
+            </div>
+
+            <div class="slider-grid-3">
+              <label class="slider-field">
+                <div class="slider-head">
+                  <span class="lbl">Ángulo de eje θ (manual)</span>
+                  <span id="val-angle" class="mono">0°</span>
+                </div>
+                <input id="sl-angle" type="range" min="0" max="360" step="1" value="0" oninput="scrubAngle(Number(this.value))" />
+              </label>
+
+              <label class="slider-field">
+                <div class="slider-head">
+                  <span class="lbl">Opacidad carcasa</span>
+                  <span id="val-casing" class="mono">32%</span>
+                </div>
+                <input id="sl-casing" type="range" min="0" max="80" step="1" value="32" oninput="state.casingAlpha=Number(this.value)/100; document.getElementById('val-casing').textContent=this.value+'%'" />
+              </label>
+
+              <label class="slider-field">
+                <div class="slider-head">
+                  <span class="lbl">Vista explosionada</span>
+                  <span id="val-explode" class="mono">0%</span>
+                </div>
+                <input id="sl-explode" type="range" min="0" max="100" step="1" value="0" oninput="state.explode=Number(this.value)/100; document.getElementById('val-explode').textContent=this.value+'%'" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Synchronized p-V Diagram + Thermodynamic Controls + KPIs -->
+        <aside class="sim-side">
+          <div class="side-card">
+            <div class="side-card-head">
+              <div>
+                <h3 class="side-card-title">Diagrama p–V Sincronizado</h3>
+                <p id="pv-subtitle" class="side-card-sub">Punto brillante = cámara rastreada en 3D</p>
+              </div>
+              <span id="regime-badge" class="regime-badge">Sobrecompresión</span>
+            </div>
+            <div class="pv-wrap">
+              <canvas id="pv-canvas"></canvas>
+            </div>
+            <p id="pv-explanation" class="pv-exp"></p>
+          </div>
+
+          <div class="side-card">
+            <h3 class="side-card-title">Régimen de Presión de Descarga</h3>
+            <div class="preset-grid">
+              <button id="pre-design" onclick="applyRegime('design')" class="preset-btn" data-active="false">
+                Diseño<br/><span class="mono" style="opacity:0.85;">p<sub>d</sub> = p<sub>i</sub></span>
+              </button>
+              <button id="pre-over" onclick="applyRegime('over')" class="preset-btn" data-variant="danger" data-active="true">
+                Sobrecomp.<br/><span class="mono" style="opacity:0.85;">p<sub>d</sub> &lt; p<sub>i</sub></span>
+              </button>
+              <button id="pre-under" onclick="applyRegime('under')" class="preset-btn" data-variant="warn" data-active="false">
+                Subcomp.<br/><span class="mono" style="opacity:0.85;">p<sub>d</sub> &gt; p<sub>i</sub></span>
+              </button>
+            </div>
+
+            <div class="thermo-sliders">
+              <label class="slider-field">
+                <div class="slider-head">
+                  <span class="lbl">Presión de descarga de línea (p<sub>d</sub>)</span>
+                  <span id="val-pd" class="mono" style="font-weight:700;">3.00 bar</span>
+                </div>
+                <input id="sl-pd" type="range" min="1.4" max="9.0" step="0.05" value="3.0" oninput="onSliderPd(Number(this.value))" />
+              </label>
+
+              <label class="slider-field">
+                <div class="slider-head">
+                  <span class="lbl">Relación de volumen interna (v<sub>i</sub> = V<sub>1</sub>/V<sub>2</sub>)</span>
+                  <span id="val-vi" class="mono" style="font-weight:700;">3.30</span>
+                </div>
+                <input id="sl-vi" type="range" min="1.7" max="4.3" step="0.05" value="3.3" oninput="onSliderVi(Number(this.value))" />
+              </label>
+
+              <label class="slider-field">
+                <div class="slider-head">
+                  <span class="lbl">Exponente politrópico (n)</span>
+                  <span id="val-n" class="mono" style="font-weight:700;">1.32</span>
+                </div>
+                <input id="sl-n" type="range" min="1.15" max="1.40" step="0.01" value="1.32" oninput="onSliderN(Number(this.value))" />
+              </label>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <h3 class="side-card-title">Telemetría Termodinámica</h3>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-lbl">p<sub>i</sub> (diseño)</div>
+                <div id="kpi-pi" class="kpi-val mono">4.84 bar</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">p<sub>d</sub> (línea)</div>
+                <div id="kpi-pd" class="kpi-val mono">3.00 bar</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">T<sub>interna</sub></div>
+                <div id="kpi-temp" class="kpi-val mono">156 °C</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">Trabajo perdido</div>
+                <div id="kpi-loss" class="kpi-val mono" style="color:var(--error)">7.7 %</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">η<sub>adaptación</sub></div>
+                <div id="kpi-eff" class="kpi-val mono">92.3 %</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">V<sub>cámara</sub> / V<sub>1</sub></div>
+                <div id="kpi-vol" class="kpi-val mono">0.54</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Documento interactivo y simulación 3D de compresores volumétricos rotativos (Tornillo Helicoidal 4+6 y Paletas Deslizantes).
+    </footer>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isLight = root.classList.toggle('light');
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = isLight ? '🌙 Modo Oscuro' : '☀ Modo Claro';
+      window.dispatchEvent(new Event('themechange'));
+    }
+  </script>
+  <script src="diagrams.js"></script>
+  <script src="simulator3d.js"></script>
+</body>
+</html>
